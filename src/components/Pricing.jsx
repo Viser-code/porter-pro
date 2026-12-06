@@ -1,21 +1,21 @@
-import { plans } from '../data'
+import { useLang } from '../i18n'
 import Icon from './Icon'
 
 export default function Pricing() {
+  const { t } = useLang()
+  const p = t.pricing
   const scrollTo = id => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
     <section id="pricing" className="py-16 lg:py-20 px-5">
       <div className="max-w-6xl mx-auto">
         <div className="mb-10 max-w-xl">
-          <h2 className="text-3xl sm:text-4xl font-extrabold">Тарифы</h2>
-          <p className="text-slate-600 mt-3">
-            Фиксированная цена на популярные услуги. Для крупных заказов — индивидуальный расчёт.
-          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold">{p.title}</h2>
+          <p className="text-slate-600 mt-3">{p.subtitle}</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-5">
-          {plans.map(({ name, sub, price, unit, highlight, features }) => (
+          {p.plans.map(({ name, sub, price, unit, highlight, features }) => (
             <div
               key={name}
               className={`rounded-xl p-6 flex flex-col border ${
@@ -45,11 +45,9 @@ export default function Pricing() {
               <button
                 onClick={() => scrollTo('#contact')}
                 className={`w-full py-3 rounded-lg font-semibold transition-colors ${
-                  highlight
-                    ? 'bg-white text-navy hover:bg-slate-100'
-                    : 'bg-brand hover:bg-brand-dark text-white'
+                  highlight ? 'bg-white text-navy hover:bg-slate-100' : 'bg-brand hover:bg-brand-dark text-white'
                 }`}>
-                Оставить заявку
+                {p.button}
               </button>
             </div>
           ))}

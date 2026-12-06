@@ -1,17 +1,20 @@
-import { steps } from '../data'
+import { useLang } from '../i18n'
 import Icon from './Icon'
 
 export default function Process() {
+  const { t } = useLang()
+  const p = t.process
+
   return (
     <section id="process" className="py-16 lg:py-20 px-5 bg-surface">
       <div className="max-w-6xl mx-auto">
         <div className="mb-10 max-w-xl">
-          <h2 className="text-3xl sm:text-4xl font-extrabold">Как проходит заказ</h2>
-          <p className="text-slate-600 mt-3">От заявки до разгрузки. Согласуем стоимость до начала работ.</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold">{p.title}</h2>
+          <p className="text-slate-600 mt-3">{p.subtitle}</p>
         </div>
 
         <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {steps.map(({ num, title, desc, icon }) => (
+          {p.steps.map(({ num, title, desc, icon }) => (
             <li key={num} className="bg-white border border-slate-200 rounded-xl p-5">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl font-extrabold text-slate-300">{num}</span>

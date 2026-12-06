@@ -1,8 +1,9 @@
-import { WA_LINK, TG_LINK, INSTA, PHONE, PHONE2, TEL_LINK, TEL_LINK2, ADDRESS } from '../data'
-import { navLinks } from './NavBar'
+import { WA_LINK, TG_LINK, INSTA, PHONE, TEL_LINK } from '../data'
+import { useLang } from '../i18n'
 import Logo from './Logo'
 
 export default function Footer() {
+  const { t } = useLang()
   const go = (e, id) => {
     e.preventDefault()
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -14,18 +15,12 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-8 mb-10">
           <div>
             <Logo dark withImage={false} />
-            <p className="text-sm mt-4 max-w-xs text-slate-400">
-              Портер такси, вывоз мусора и грузоперевозки по Бишкеку. Работаем 24/7.
-            </p>
+            <p className="text-sm mt-4 max-w-xs text-slate-400">{t.footer.tagline}</p>
           </div>
 
           <nav className="flex flex-col gap-2 text-sm">
-            {navLinks.map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                onClick={e => go(e, href)}
-                className="hover:text-white transition-colors w-fit">
+            {t.nav.map(([href, label]) => (
+              <a key={href} href={href} onClick={e => go(e, href)} className="hover:text-white transition-colors w-fit">
                 {label}
               </a>
             ))}
@@ -35,10 +30,7 @@ export default function Footer() {
             <a href={TEL_LINK} className="hover:text-white transition-colors w-fit">
               {PHONE}
             </a>
-            <a href={TEL_LINK2} className="hover:text-white transition-colors w-fit">
-              {PHONE2}
-            </a>
-            <span className="text-slate-400">{ADDRESS}</span>
+            <span className="text-slate-400">{t.contact.addressValue}</span>
             <div className="flex gap-4 mt-2">
               <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4">
                 WhatsApp
@@ -53,9 +45,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="text-slate-400 text-sm pt-6 border-t border-white/10">
-          © 2019–2026 PorterPro. Портер такси, вывоз мусора и грузоперевозки по Бишкеку.
-        </p>
+        <p className="text-slate-400 text-sm pt-6 border-t border-white/10">{t.footer.copyright}</p>
       </div>
     </footer>
   )

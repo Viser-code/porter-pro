@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { PHONE, TEL_LINK, WA_LINK } from '../data'
+import { useLang } from '../i18n'
 import Icon from './Icon'
 
 export default function FloatingButtons() {
+  const { t } = useLang()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -20,7 +22,7 @@ export default function FloatingButtons() {
         href={TEL_LINK}
         className="pointer-events-auto flex flex-1 sm:flex-none items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-5 py-3 rounded-lg shadow-lg shadow-navy/20 transition-colors text-sm whitespace-nowrap">
         <Icon name="phone" className="w-4 h-4" />
-        <span className="sm:hidden">Позвонить</span>
+        <span className="sm:hidden">{t.common.call}</span>
         <span className="hidden sm:inline">{PHONE}</span>
       </a>
       <a

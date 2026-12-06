@@ -1,17 +1,12 @@
 import { useState, useEffect } from 'react'
 import { PHONE, TEL_LINK, WA_LINK } from '../data'
+import { useLang } from '../i18n'
 import Icon from './Icon'
 import Logo from './Logo'
-
-export const navLinks = [
-  ['#services', 'Услуги'],
-  ['#process', 'Как работаем'],
-  ['#pricing', 'Тарифы'],
-  ['#reviews', 'Отзывы'],
-  ['#contact', 'Контакты'],
-]
+import LangSwitch from './LangSwitch'
 
 export default function NavBar() {
+  const { t } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -33,13 +28,13 @@ export default function NavBar() {
       className={`fixed top-0 inset-x-0 z-50 bg-white border-b transition-shadow ${
         scrolled || open ? 'border-slate-200 shadow-sm' : 'border-transparent'
       }`}>
-      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-        <a href="#hero" onClick={e => go(e, '#hero')} aria-label="PorterPro — на главную">
+      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+        <a href="#hero" onClick={e => go(e, '#hero')} aria-label={t.common.home}>
           <Logo />
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map(([href, label]) => (
+        <nav className="hidden md:flex items-center gap-7">
+          {t.nav.map(([href, label]) => (
             <a
               key={href}
               href={href}
@@ -48,6 +43,7 @@ export default function NavBar() {
               {label}
             </a>
           ))}
+          <LangSwitch />
           <a
             href={TEL_LINK}
             className="bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
@@ -55,20 +51,23 @@ export default function NavBar() {
           </a>
         </nav>
 
-        <button
-          className="md:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5"
-          onClick={() => setOpen(!open)}
-          aria-label="Меню"
-          aria-expanded={open}>
-          <span className={`block w-6 h-0.5 bg-navy transition-all ${open ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-navy transition-all ${open ? 'opacity-0' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-navy transition-all ${open ? '-rotate-45 -translate-y-2' : ''}`} />
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <LangSwitch />
+          <button
+            className="w-10 h-10 flex flex-col justify-center items-center gap-1.5"
+            onClick={() => setOpen(!open)}
+            aria-label={t.common.menu}
+            aria-expanded={open}>
+            <span className={`block w-6 h-0.5 bg-navy transition-all ${open ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-navy transition-all ${open ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-navy transition-all ${open ? '-rotate-45 -translate-y-2' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {open && (
         <div className="md:hidden px-5 pb-5 bg-white">
-          {navLinks.map(([href, label]) => (
+          {t.nav.map(([href, label]) => (
             <a
               key={href}
               href={href}
@@ -81,7 +80,7 @@ export default function NavBar() {
             <a
               href={TEL_LINK}
               className="flex items-center justify-center gap-2 bg-brand text-white py-3 rounded-lg font-semibold">
-              <Icon name="phone" className="w-4 h-4" /> Позвонить
+              <Icon name="phone" className="w-4 h-4" /> {t.common.call}
             </a>
             <a
               href={WA_LINK}
