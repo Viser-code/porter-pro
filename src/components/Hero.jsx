@@ -13,8 +13,8 @@ export default function Hero() {
   const scrollTo = id => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <section id="hero" className="pt-28 pb-14 lg:pt-32 lg:pb-20 bg-surface">
-      <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <section id="hero" className="pt-28 pb-14 lg:pt-32 lg:pb-24 bg-surface">
+      <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-14 items-center">
         <div>
           <p className="text-sm font-semibold text-brand mb-4">Работаем 24/7 · Подача от 20 минут</p>
 
@@ -58,19 +58,13 @@ export default function Hero() {
           </div>
         </div>
 
-        <img
-          src="/logo.webp"
-          alt="PorterPro — грузовое такси"
-          className="w-full max-w-md lg:max-w-none mx-auto rounded-xl"
-        />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-5 mt-12 lg:mt-16">
-        <dl className="grid grid-cols-3 border-t border-slate-200 pt-6 gap-4">
+        <dl className="grid grid-cols-3 lg:grid-cols-1 gap-3 lg:gap-4">
           {stats.map(({ val, label }) => (
-            <div key={val}>
-              <dt className="text-2xl sm:text-3xl font-extrabold text-navy whitespace-nowrap">{val}</dt>
-              <dd className="text-slate-500 text-xs sm:text-sm mt-1 leading-snug">{label}</dd>
+            <div
+              key={val}
+              className="bg-white border border-slate-200 rounded-xl p-4 lg:p-6 lg:flex lg:items-center lg:gap-6">
+              <dt className="text-2xl lg:text-4xl font-extrabold text-brand whitespace-nowrap lg:w-40">{val}</dt>
+              <dd className="text-slate-500 text-xs lg:text-base mt-1 lg:mt-0 leading-snug">{label}</dd>
             </div>
           ))}
         </dl>

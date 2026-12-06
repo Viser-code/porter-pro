@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-3 gap-8 mb-10">
           <div>
-            <Logo dark />
+            <Logo dark withImage={false} />
             <p className="text-sm mt-4 max-w-xs text-slate-400">
               Портер такси, вывоз мусора и грузоперевозки по Бишкеку. Работаем 24/7.
             </p>
