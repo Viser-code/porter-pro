@@ -12,17 +12,19 @@ import {
   ADDRESS_LINK,
   SERVICE_OPTIONS,
 } from '../data'
+import Icon from './Icon'
 
 const contactItems = [
-  { icon: '📞', title: 'Телефон', val: PHONE, href: TEL_LINK },
-  { icon: '📞', title: 'Телефон 2', val: PHONE2, href: TEL_LINK2 },
-  { icon: '💬', title: 'WhatsApp', val: PHONE2, href: WA_LINK },
-  { icon: '✈️', title: 'Telegram', val: TG_HANDLE, href: TG_LINK },
-  { icon: '📍', title: 'Адрес', val: ADDRESS, href: ADDRESS_LINK },
+  { icon: 'phone', title: 'Телефон', val: PHONE, href: TEL_LINK },
+  { icon: 'phone', title: 'Телефон', val: PHONE2, href: TEL_LINK2 },
+  { icon: 'chat', title: 'WhatsApp', val: PHONE, href: WA_LINK },
+  { icon: 'send', title: 'Telegram', val: TG_HANDLE, href: TG_LINK },
+  { icon: 'instagram', title: 'Instagram', val: 'amanat_porter_kg', href: INSTA },
+  { icon: 'pin', title: 'Адрес', val: ADDRESS, href: ADDRESS_LINK },
 ]
 
 const inputCls =
-  'w-full bg-ink-950 border border-white/10 focus:border-brand focus:outline-none rounded-xl px-4 py-3.5 text-white placeholder-white/30 transition-colors'
+  'w-full bg-white border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none rounded-lg px-4 py-3 placeholder-slate-400'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', service: SERVICE_OPTIONS[0], comment: '' })
@@ -44,27 +46,56 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 lg:py-28 px-5">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-12 max-w-2xl">
-          <span className="section-label">Мы рядом</span>
-          <h2 className="text-4xl sm:text-5xl font-extrabold mt-3 mb-4 tracking-tight">Свяжитесь с Porter-tez</h2>
-          <p className="text-white/55">
+    <section id="contact" className="py-16 lg:py-20 px-5">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-10 max-w-xl">
+          <h2 className="text-3xl sm:text-4xl font-extrabold">Свяжитесь с PorterPro</h2>
+          <p className="text-slate-600 mt-3">
             Работаем 24/7. Звоните, пишите в мессенджер или приходите в офис.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
-          {/* Форма */}
-          <form onSubmit={submit} className="bg-ink-900 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
-            <h3 className="text-xl font-extrabold">Быстрая заявка</h3>
-            <input
-              required
-              className={inputCls}
-              placeholder="Ваше имя"
-              value={form.name}
-              onChange={set('name')}
-            />
+          <div>
+            <div className="grid sm:grid-cols-2 gap-3 mb-5">
+              {contactItems.map(({ icon, title, val, href }) => (
+                <a
+                  key={title + val}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 border border-slate-200 hover:border-brand rounded-xl p-4 transition-colors">
+                  <Icon name={icon} className="w-5 h-5 text-brand mt-0.5 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-slate-500 text-xs">{title}</div>
+                    <div className="font-semibold break-words">{val}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3 mb-5">
+              <a
+                href={TEL_LINK}
+                className="flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold py-3.5 rounded-lg transition-colors">
+                <Icon name="phone" className="w-4 h-4" /> Позвонить сейчас
+              </a>
+              <a
+                href={WA_LINK}
+                className="flex items-center justify-center gap-2 border border-slate-300 hover:border-brand hover:text-brand font-semibold py-3.5 rounded-lg transition-colors">
+                <Icon name="chat" className="w-4 h-4" /> Написать в WhatsApp
+              </a>
+            </div>
+
+            <p className="text-slate-600 text-sm bg-surface rounded-lg p-4">
+              Работаем <strong className="text-navy">24/7</strong>. Принимаем наличный и безналичный расчёт, заключаем
+              договор.
+            </p>
+          </div>
+
+          <form onSubmit={submit} className="bg-surface border border-slate-200 rounded-xl p-6 space-y-3">
+            <h3 className="text-lg font-bold mb-1">Быстрая заявка</h3>
+            <input required className={inputCls} placeholder="Ваше имя" value={form.name} onChange={set('name')} />
             <input
               required
               type="tel"
@@ -75,9 +106,7 @@ export default function Contact() {
             />
             <select className={inputCls} value={form.service} onChange={set('service')}>
               {SERVICE_OPTIONS.map(o => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
+                <option key={o}>{o}</option>
               ))}
             </select>
             <textarea
@@ -89,63 +118,13 @@ export default function Contact() {
             />
             <button
               type="submit"
-              className="w-full bg-brand hover:bg-brand-soft text-ink-950 font-extrabold py-4 rounded-full transition-all active:scale-95 text-lg">
+              className="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3.5 rounded-lg transition-colors">
               Отправить в WhatsApp
             </button>
-            <p className="text-white/40 text-xs text-center">
+            <p className="text-slate-500 text-xs">
               Откроется WhatsApp с готовым сообщением — останется нажать «Отправить».
             </p>
           </form>
-
-          {/* Контакты */}
-          <div className="flex flex-col gap-4">
-            <div className="grid sm:grid-cols-2 gap-4">
-              {contactItems.map(({ icon, title, val, href }) => (
-                <a
-                  key={title}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-4 bg-ink-900 border border-white/10 rounded-2xl p-5 hover:border-brand/60 transition-colors group">
-                  <span className="text-2xl">{icon}</span>
-                  <div className="min-w-0">
-                    <div className="text-white/40 text-xs mb-0.5">{title}</div>
-                    <span className="font-bold group-hover:text-brand transition-colors break-words">{val}</span>
-                  </div>
-                </a>
-              ))}
-              <a
-                href={INSTA}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-4 bg-ink-900 border border-white/10 rounded-2xl p-5 hover:border-brand/60 transition-colors group">
-                <span className="text-2xl">📸</span>
-                <div>
-                  <div className="text-white/40 text-xs mb-0.5">Instagram</div>
-                  <span className="font-bold group-hover:text-brand transition-colors">amanat_porter_kg</span>
-                </div>
-              </a>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <a
-                href={TEL_LINK}
-                className="flex items-center justify-center gap-2 bg-brand hover:bg-brand-soft text-ink-950 font-extrabold py-4 rounded-full transition-all active:scale-95">
-                📞 Позвонить сейчас
-              </a>
-              <a
-                href={WA_LINK}
-                className="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-ink-950 font-extrabold py-4 rounded-full transition-all active:scale-95">
-                💬 WhatsApp
-              </a>
-            </div>
-
-            <div className="border border-brand/30 bg-brand/10 rounded-2xl p-4 text-center">
-              <p className="text-brand-soft text-sm">
-                🕐 Работаем <strong>24/7</strong>. Принимаем наличный и безналичный расчёт, заключаем договор.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

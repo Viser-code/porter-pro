@@ -4,40 +4,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 72px;
 }
 
 body {
-  @apply bg-ink-950 text-white font-sans antialiased;
-}
-
-@layer components {
-  .section-label {
-    @apply inline-flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-[0.2em];
-  }
-  .section-label::before {
-    content: '';
-    @apply block w-6 h-px bg-brand;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 28s linear infinite;
+  @apply bg-white text-navy font-sans antialiased;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
