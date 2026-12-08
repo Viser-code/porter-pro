@@ -16,7 +16,7 @@ export default function Hero() {
           <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-5">
             {h.title1}
             <br />
-            {h.title2}
+            {h.title2}{' '}
             <span className="block text-2xl sm:text-3xl font-bold text-slate-500 mt-2">{h.title3}</span>
           </h1>
 

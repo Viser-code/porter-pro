@@ -31,10 +31,49 @@
       content="Подача портера за 20 минут. Вывоз мусора и переезды 24/7. Звоните!" />
     <meta property="og:url" content="https://porterpro.com.kg/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://porterpro.com.kg/logo.webp" />
+    <meta property="og:site_name" content="PorterPro" />
+    <meta property="og:image" content="https://porterpro.com.kg/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <link rel="canonical" href="https://porterpro.com.kg/" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Иконки: Google в поиске берёт квадратную иконку кратную 48px -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Название сайта и логотип для Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "PorterPro",
+            "url": "https://porterpro.com.kg/"
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": "PorterPro",
+            "url": "https://porterpro.com.kg/",
+            "logo": "https://porterpro.com.kg/icon-512.png",
+            "image": "https://porterpro.com.kg/og-image.png",
+            "telephone": "+996704425356",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "ул. Власова, 35",
+              "addressLocality": "Бишкек",
+              "addressCountry": "KG"
+            },
+            "openingHours": "Mo-Su 00:00-23:59"
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
